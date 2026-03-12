@@ -11,7 +11,7 @@ public class VentanaResgistroOperario extends JFrame implements ActionListener {
 
     private JTextField txtDocumento, txtNombre, txtSueldo, txtAntiguedad;
     private JLabel lblResultado;
-    private JButton btnRegistrar, btnConsultar, btnLimpiar;
+    private JButton btnRegistrar, btnConsultar, btnLimpiar, btnVer;
 
     private Procesos procesos = new Procesos();
     private ModeloDatos modelo = new ModeloDatos();
@@ -43,6 +43,8 @@ public class VentanaResgistroOperario extends JFrame implements ActionListener {
         btnRegistrar = new JButton("Registrar");
         btnConsultar = new JButton("Consultar");
         btnLimpiar = new JButton("Limpiar");
+        btnVer = new JButton("Ver Registros");
+        add(btnVer);
 
         add(btnRegistrar);
         add(btnConsultar);
@@ -54,6 +56,7 @@ public class VentanaResgistroOperario extends JFrame implements ActionListener {
         btnRegistrar.addActionListener(this);
         btnConsultar.addActionListener(this);
         btnLimpiar.addActionListener(this);
+        btnVer.addActionListener(this);
     }
 
     @Override
@@ -69,6 +72,10 @@ public class VentanaResgistroOperario extends JFrame implements ActionListener {
 
         if (e.getSource() == btnLimpiar) {
             limpiar();
+        }
+
+        if (e.getSource() == btnVer) {
+            verRegistros();
         }
     }
 
@@ -125,5 +132,12 @@ public class VentanaResgistroOperario extends JFrame implements ActionListener {
         txtSueldo.setText("");
         txtAntiguedad.setText("");
         lblResultado.setText("");
+    }
+    
+    private void verRegistros() {
+
+        VentanalistaOperarios v = new VentanalistaOperarios(modelo);
+        v.setVisible(true);
+
     }
 }

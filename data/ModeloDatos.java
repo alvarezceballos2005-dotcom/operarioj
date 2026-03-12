@@ -24,4 +24,7 @@ public class ModeloDatos {
     public Operario consultar(String documento) {
         return mapaOperarios.get(documento);
     }
+    public HashMap<String, Operario> getMapaOperarios() {
+        return mapaOperarios;
+    }
 }
